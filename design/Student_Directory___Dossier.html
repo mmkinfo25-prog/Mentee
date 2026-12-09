@@ -1,0 +1,1152 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Directory &amp; Dossier — Crimson Archive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f8c3d970ef9c487===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#6C081D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C2332',
+        'light-on-primary-container': '#FFDADA',
+        'light-secondary': '#526532',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D4EBAB',
+        'light-on-secondary-container': '#253507',
+        'light-tertiary': '#003D2D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005641',
+        'light-on-tertiary-container': '#AAF1D5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#241919',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EAD5D5',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F0',
+        'light-surface-container': '#FEE9E9',
+        'light-surface-container-high': '#F9E3E3',
+        'light-surface-container-highest': '#F3DEDD',
+        'light-on-surface': '#241919',
+        'light-surface-variant': '#FBDBDB',
+        'light-on-surface-variant': '#574142',
+        'light-outline': '#8A7172',
+        'light-outline-variant': '#DDBFC0',
+        'light-inverse-surface': '#3A2D2E',
+        'light-inverse-on-surface': '#FFEDEC',
+        'light-inverse-primary': '#FFB3B6',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB3B6',
+        'dark-on-primary': '#67031A',
+        'dark-primary-container': '#8C2332',
+        'dark-on-primary-container': '#FFDADA',
+        'dark-secondary': '#B9CE91',
+        'dark-on-secondary': '#253507',
+        'dark-secondary-container': '#3D4F1E',
+        'dark-on-secondary-container': '#D4EBAB',
+        'dark-tertiary': '#8ED5B9',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#005641',
+        'dark-on-tertiary-container': '#AAF1D5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1111',
+        'dark-on-background': '#F3DEDD',
+        'dark-surface': '#1B1111',
+        'dark-surface-dim': '#1B1111',
+        'dark-surface-bright': '#433636',
+        'dark-surface-container-lowest': '#150C0C',
+        'dark-surface-container-low': '#241919',
+        'dark-surface-container': '#281D1D',
+        'dark-surface-container-high': '#332727',
+        'dark-surface-container-highest': '#3E3232',
+        'dark-on-surface': '#F3DEDD',
+        'dark-surface-variant': '#574142',
+        'dark-on-surface-variant': '#DDBFC0',
+        'dark-outline': '#A58A8B',
+        'dark-outline-variant': '#574142',
+        'dark-inverse-surface': '#F3DEDD',
+        'dark-inverse-on-surface': '#3A2D2E',
+        'dark-inverse-primary': '#A63744',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Faculty Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface leading-tight" data-design-text-token="headline-lg">
+              Student Directory
+            </h1>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              B.E. Computer Science &amp; Engineering · III Year, Section A · Faculty Advisor: Dr. R. Venkatesh
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-80">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search students</span>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search name, Reg no, or Roll no..." class="w-full pl-11 pr-gutter-lg py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-add-drawer-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Add student</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Filter Bar & Summary Counts -->
+      <section aria-label="Roster filters" class="flex flex-wrap items-center justify-between gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by residence and transport">
+          <button type="button" data-filter="all" class="filter-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">All students</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 px-1.5 py-0.5 rounded-full bg-light-on-primary/20 text-light-on-primary font-mono tabular-nums">
+              <span id="count-all" class="text-label-md" data-design-text-token="label-md">6</span>
+            </span>
+          </button>
+
+          <button type="button" data-filter="Hosteller" class="filter-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">apartment</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Hosteller</span>
+            <span class="inline-flex items-center justify-center min-w-6 px-1.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono tabular-nums">
+              <span id="count-hosteller" class="text-label-md" data-design-text-token="label-md">3</span>
+            </span>
+          </button>
+
+          <button type="button" data-filter="Day scholar" class="filter-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">home</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Day scholar</span>
+            <span class="inline-flex items-center justify-center min-w-6 px-1.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono tabular-nums">
+              <span id="count-dayscholar" class="text-label-md" data-design-text-token="label-md">3</span>
+            </span>
+          </button>
+
+          <button type="button" data-filter="bus" class="filter-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">directions_bus</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">College bus</span>
+            <span class="inline-flex items-center justify-center min-w-6 px-1.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono tabular-nums">
+              <span id="count-bus" class="text-label-md" data-design-text-token="label-md">2</span>
+            </span>
+          </button>
+        </div>
+
+        <p id="roster-status-text" class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+          Showing 6 of 6 students
+        </p>
+      </section>
+
+      <!-- Workspace Grid: Roster Ledger + Dossier Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Student Roster Table -->
+        <section class="lg:col-span-7 xl:col-span-8" aria-label="Student roster">
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-lg border border-light-outline-variant bg-light-surface-container-lowest">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Student</span>
+                  </th>
+                  <th scope="col" aria-sort="ascending" class="px-gutter-lg py-gutter-md">
+                    <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Reg no / Roll no</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Contacts</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md">
+                    <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Stay &amp; Bus</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right">
+                    <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">CGPA</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="student-table-body" class="divide-y divide-light-outline-variant/60">
+                <!-- Populated by inline script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Right: Student Dossier Inspector -->
+        <aside class="lg:col-span-5 xl:col-span-4 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden" aria-label="Selected student dossier">
+          <!-- Dossier Header -->
+          <div class="p-gutter-xl bg-light-surface-container-low border-b border-light-outline-variant flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-lg">
+              <img id="dossier-photo" src="https://lh3.googleusercontent.com/aida/ALJJyrAjVh-aHYf1rEhf44VNGi3jnpwFE9eAieMM7h8Xx1Ot8fQK4F58k8AMDJ4bdQVHYr4yRCRdocZmJHrc0tXMUSAwSZSeBHIJlaI0A6lkkNjo5kcEPy_akRQ99kctNZFb14Chvbra1xifdeLAR0P38simY7bQFqjbGnEpuiJ2bo140wS5Jkk9hVq1pGOmigIUVAgvAvrrg3KTl9g6uvKKbuLze7Xv-ymhQHtUdbeWiel8cAMBtdlTVw" alt="Student portrait" class="w-16 h-16 rounded-full object-cover border-2 border-light-surface-container-lowest shrink-0" data-stitch-original-src="68e5d777c7792b56===../../images/student_aarav.jpg">
+              <div>
+                <h2 id="dossier-name" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">
+                  Aarav Subramanian
+                </h2>
+                <p id="dossier-ids" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums mt-0.5" data-design-text-token="mono-sm">
+                  Reg: 711523104004 · Roll: 23CS004
+                </p>
+                <div id="dossier-badge-wrap" class="mt-2">
+                  <!-- Status badge injected here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="edit-student-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Edit</span>
+            </button>
+          </div>
+
+          <!-- Dossier Tabs -->
+          <div class="px-gutter-xl pt-gutter-md border-b border-light-outline-variant flex items-center gap-gutter-lg" role="tablist" aria-label="Student information sections">
+            <button type="button" role="tab" aria-selected="true" data-tab="personal" class="dossier-tab pb-gutter-md border-b-2 border-light-primary text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Personal</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="transport" class="dossier-tab pb-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Stay &amp; Bus</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="academics" class="dossier-tab pb-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Academic info</span>
+            </button>
+          </div>
+
+          <!-- Tab Panels -->
+          <div class="p-gutter-xl">
+            <!-- Panel 1: Personal & Contacts -->
+            <div id="panel-personal" class="dossier-panel flex flex-col gap-gutter-lg">
+              <div class="grid grid-cols-2 gap-gutter-lg">
+                <div class="p-gutter-md rounded-md bg-light-surface-container-low">
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Student mobile no</p>
+                  <p id="dossier-mobile" class="font-mono text-mono-md text-light-on-surface tabular-nums mt-1" data-design-text-token="mono-md">+91 98401 23456</p>
+                </div>
+                <div class="p-gutter-md rounded-md bg-light-surface-container-low">
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Parent contact no</p>
+                  <p id="dossier-parent-mobile" class="font-mono text-mono-md text-light-on-surface tabular-nums mt-1" data-design-text-token="mono-md">+91 94431 88720</p>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-label text-label-md text-light-on-surface-variant mb-1" data-design-text-token="label-md">Residential address</p>
+                <p id="dossier-address" class="text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                  42, Bharathi Park 2nd Cross, Saibaba Colony, Coimbatore, Tamil Nadu 641011
+                </p>
+              </div>
+
+              <div class="pt-gutter-md border-t border-light-outline-variant/70 flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Schooling summary</p>
+                  <button type="button" id="jump-to-academics-btn" class="font-label text-label-md text-light-primary hover:underline">
+                    <span data-design-text-token="label-md">Full academic info</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 gap-gutter-sm">
+                  <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Class XII (HSC)</p>
+                      <p id="dossier-quick-school-12" class="text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">PSG Sarvajana Hr. Sec. School · State Board (2023)</p>
+                    </div>
+                    <span id="dossier-quick-score-12" class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">94.8%</span>
+                  </div>
+                  <div class="p-gutter-md rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Class X (SSLC)</p>
+                      <p id="dossier-quick-school-10" class="text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">PSG Sarvajana Hr. Sec. School · State Board (2021)</p>
+                    </div>
+                    <span id="dossier-quick-score-10" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-md">96.2%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Professor-Defined Custom Fields -->
+              <div class="pt-gutter-md border-t border-light-outline-variant/70 flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Additional fields</p>
+                  <button type="button" id="add-custom-field-btn" class="inline-flex items-center gap-1 font-label text-label-md text-light-primary hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-md">Add field</span>
+                  </button>
+                </div>
+                <div id="dossier-custom-fields" class="grid grid-cols-2 gap-gutter-sm">
+                  <!-- Populated dynamically -->
+                </div>
+                <div id="new-field-inline" class="hidden p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                  <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">New custom field (applies to all students)</p>
+                  <div class="flex items-center gap-gutter-sm">
+                    <input id="new-field-label-input" type="text" placeholder="e.g. Blood group, Aadhar no" class="flex-1 px-gutter-md py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+                    <button type="button" id="save-new-field-btn" class="px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                      <span data-design-text-token="label-md">Create</span>
+                    </button>
+                    <button type="button" id="cancel-new-field-btn" class="px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high">
+                      <span data-design-text-token="label-md">Cancel</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Stay & College Bus -->
+            <div id="panel-transport" class="dossier-panel hidden flex-col gap-gutter-lg">
+              <div class="p-gutter-lg rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Accommodation type</p>
+                  <p id="dossier-stay-type" class="font-headline text-title-md text-light-on-surface mt-0.5" data-design-text-token="title-md">Hosteller</p>
+                </div>
+                <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">apartment</span>
+              </div>
+
+              <div>
+                <p class="font-label text-label-md text-light-on-surface-variant mb-1" data-design-text-token="label-md">College bus / Hostel details</p>
+                <p id="dossier-bus-details" class="text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  Kaveri Men&#39;s Hostel · Block B, Room 308 (Campus resident — College bus not required)
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel 3: Academic Info (School & College) -->
+            <div id="panel-academics" class="dossier-panel hidden flex-col gap-gutter-lg">
+              <!-- College Summary -->
+              <div class="grid grid-cols-3 gap-gutter-md">
+                <div class="p-gutter-md rounded-md bg-light-surface-container-low">
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Semester</p>
+                  <p id="dossier-sem" class="font-mono text-mono-md text-light-on-surface tabular-nums mt-1" data-design-text-token="mono-md">Sem V</p>
+                </div>
+                <div class="p-gutter-md rounded-md bg-light-surface-container-low">
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">College CGPA</p>
+                  <p id="dossier-cgpa" class="font-mono text-mono-md text-light-primary tabular-nums mt-1" data-design-text-token="mono-md">8.92</p>
+                </div>
+                <div class="p-gutter-md rounded-md bg-light-surface-container-low">
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Arrears</p>
+                  <p id="dossier-arrears" class="font-mono text-mono-md text-light-on-surface tabular-nums mt-1" data-design-text-token="mono-md">0</p>
+                </div>
+              </div>
+
+              <!-- School History Table -->
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">School level</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">School name</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-right">
+                        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Score</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant/60">
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span class="text-body-sm text-light-on-surface" data-design-text-token="body-sm">Class XII (HSC)</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <p id="dossier-school-12" class="text-body-sm text-light-on-surface" data-design-text-token="body-sm">PSG Sarvajana Hr. Sec. School</p>
+                        <p id="dossier-board-12" class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">State Board · 2023 · English</p>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span id="dossier-score-12" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">94.8%</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span class="text-body-sm text-light-on-surface" data-design-text-token="body-sm">Class X (SSLC)</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <p id="dossier-school-10" class="text-body-sm text-light-on-surface" data-design-text-token="body-sm">PSG Sarvajana Hr. Sec. School</p>
+                        <p id="dossier-board-10" class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">State Board · 2021 · English</p>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-right">
+                        <span id="dossier-score-10" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">96.2%</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Slide-Over Add / Edit Student Drawer -->
+    <!-- COMPONENT: drawer-right -->
+    <dialog id="student-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-title" class="ml-auto my-0 mr-0 h-full max-h-none w-[560px] max-w-full bg-light-surface-container-lowest text-light-on-surface border-l border-light-outline-variant p-0 shadow-2xl backdrop:bg-light-scrim/40">
+      <div class="min-h-full flex flex-col">
+        <header class="sticky top-0 z-10 flex items-center justify-between px-gutter-xl py-gutter-lg border-b border-light-outline-variant bg-light-surface-container-low">
+          <div>
+            <h2 id="drawer-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Add student record
+            </h2>
+            <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Enter personal, transport, and school/college academic details
+            </p>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button id="close-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close drawer" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form id="student-form" class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+          <!-- Photo Upload Row -->
+          <div class="flex items-center gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container-low border border-light-outline-variant/70">
+            <img id="form-photo-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrAjVh-aHYf1rEhf44VNGi3jnpwFE9eAieMM7h8Xx1Ot8fQK4F58k8AMDJ4bdQVHYr4yRCRdocZmJHrc0tXMUSAwSZSeBHIJlaI0A6lkkNjo5kcEPy_akRQ99kctNZFb14Chvbra1xifdeLAR0P38simY7bQFqjbGnEpuiJ2bo140wS5Jkk9hVq1pGOmigIUVAgvAvrrg3KTl9g6uvKKbuLze7Xv-ymhQHtUdbeWiel8cAMBtdlTVw" alt="Student photo preview" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="68e5d777c7792b56===../../images/student_aarav.jpg">
+            <div class="flex-1">
+              <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Student photograph</p>
+              <p class="text-body-sm text-light-on-surface-variant mb-2" data-design-text-token="body-sm">Passport-size portrait for faculty roster</p>
+              <label class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-label-md text-light-on-surface hover:bg-light-surface-container-high cursor-pointer transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+                <span data-design-text-token="label-md">Upload photo</span>
+                <input id="form-photo-input" type="file" accept="image/*" class="sr-only">
+              </label>
+            </div>
+          </div>
+
+          <!-- Section 1: Identity & Contact -->
+          <fieldset class="flex flex-col gap-gutter-md">
+            <legend class="font-headline text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Personal &amp; contact details</legend>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</span>
+              <input id="f-name" required type="text" placeholder="e.g. Divya Bharathi S" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Reg no</span>
+                <input id="f-regno" required type="text" placeholder="711523104055" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Roll no</span>
+                <input id="f-rollno" required type="text" placeholder="23CS055" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mobile no</span>
+                <input id="f-mobile" required type="tel" inputmode="numeric" placeholder="+91 98400 11223" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Parent contact no</span>
+                <input id="f-parent-mobile" required type="tel" inputmode="numeric" placeholder="+91 94430 44556" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Residential address</span>
+              <textarea id="f-address" required rows="2" placeholder="Door no, Street, City, PIN code" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none"></textarea>
+            </label>
+          </fieldset>
+
+          <!-- Section 2: Stay & College Bus -->
+          <fieldset class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <legend class="font-headline text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Hosteller / Day scholar &amp; College bus</legend>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Stay status</span>
+                <select id="f-stay-type" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+                  <option value="Hosteller">Hosteller</option>
+                  <option value="Day scholar">Day scholar</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">College bus / Hostel block</span>
+                <input id="f-bus" required type="text" placeholder="e.g. Route 14 — Gandhipuram" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Section 3: Academic Info (School & College) -->
+          <fieldset class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <legend class="font-headline text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Academic info (School &amp; College)</legend>
+
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Semester</span>
+                <input id="f-sem" required type="text" value="Sem V" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">College CGPA</span>
+                <input id="f-cgpa" required type="text" placeholder="8.75" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Arrears</span>
+                <input id="f-arrears" required type="number" min="0" value="0" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <label class="col-span-2 flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Class XII (HSC) school</span>
+                <input id="f-school12" required type="text" placeholder="School name" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">XII Score (%)</span>
+                <input id="f-score12" required type="text" placeholder="92.4%" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">XII Board</span>
+                <input id="f-board12" required type="text" placeholder="State Board / CBSE" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">XII Passing year</span>
+                <input id="f-year12" required type="text" placeholder="2023" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-md">
+              <label class="col-span-2 flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Class X (SSLC) school</span>
+                <input id="f-school10" required type="text" placeholder="School name" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">X Score (%)</span>
+                <input id="f-score10" required type="text" placeholder="95.0%" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">X Board</span>
+                <input id="f-board10" required type="text" placeholder="State Board / CBSE" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">X Passing year</span>
+                <input id="f-year10" required type="text" placeholder="2021" class="w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Section 4: Professor Custom Fields -->
+          <fieldset class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <legend class="font-headline text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Additional custom fields</legend>
+            <div id="form-custom-fields" class="grid grid-cols-2 gap-gutter-md">
+              <!-- Populated dynamically from customFieldDefs -->
+            </div>
+          </fieldset>
+
+          <!-- Drawer Footer Actions -->
+          <div class="sticky bottom-0 pt-gutter-lg pb-gutter-sm bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-end gap-gutter-md">
+            <button id="cancel-drawer-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Save record</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+  </div>
+
+  <script data-stitch-original-script="68e5d777c7792b56===../../images/student_aarav.jpg|||66cf9e6897d0a7f7===../../images/student_kavya.jpg|||4afebe1ff46f80af===../../images/student_rohan.jpg|||de8a374765d3e196===../../images/student_meera.jpg|||35c9ef772f8cbfdd===../../images/student_vikram.jpg|||2d82c079c265a859===../../images/student_ananya.jpg|||68e5d777c7792b56===../../images/student_aarav.jpg|||68e5d777c7792b56===../../images/student_aarav.jpg">
+    const students = [
+      {
+        id: 's1',
+        name: 'Aarav Subramanian',
+        regNo: '711523104004',
+        rollNo: '23CS004',
+        mobile: '+91 98401 23456',
+        parentMobile: '+91 94431 88720',
+        address: '42, Bharathi Park 2nd Cross, Saibaba Colony, Coimbatore, Tamil Nadu 641011',
+        stayType: 'Hosteller',
+        usesBus: false,
+        busOrHostel: "Kaveri Men's Hostel · Block B, Room 308 (Campus resident)",
+        sem: 'Sem V',
+        cgpa: '8.92',
+        arrears: 0,
+        school12: 'PSG Sarvajana Hr. Sec. School',
+        board12: 'State Board',
+        year12: '2023',
+        score12: '94.8%',
+        school10: 'PSG Sarvajana Hr. Sec. School',
+        board10: 'State Board',
+        year10: '2021',
+        score10: '96.2%',
+        photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAjVh-aHYf1rEhf44VNGi3jnpwFE9eAieMM7h8Xx1Ot8fQK4F58k8AMDJ4bdQVHYr4yRCRdocZmJHrc0tXMUSAwSZSeBHIJlaI0A6lkkNjo5kcEPy_akRQ99kctNZFb14Chvbra1xifdeLAR0P38simY7bQFqjbGnEpuiJ2bo140wS5Jkk9hVq1pGOmigIUVAgvAvrrg3KTl9g6uvKKbuLze7Xv-ymhQHtUdbeWiel8cAMBtdlTVw'
+      },
+      {
+        id: 's2',
+        name: 'Kavya Krishnan',
+        regNo: '711523104028',
+        rollNo: '23CS028',
+        mobile: '+91 97890 45112',
+        parentMobile: '+91 94422 71034',
+        address: '18, 5th Street, Tatabad, Gandhipuram, Coimbatore, Tamil Nadu 641012',
+        stayType: 'Day scholar',
+        usesBus: true,
+        busOrHostel: 'College Bus Route 04 — Gandhipuram Central (Stop: Cross Cut Rd)',
+        sem: 'Sem V',
+        cgpa: '9.34',
+        arrears: 0,
+        school12: 'Avila Convent Matriculation Hr. Sec. School',
+        board12: 'State Board',
+        year12: '2023',
+        score12: '97.1%',
+        school10: 'Avila Convent Matriculation Hr. Sec. School',
+        board10: 'State Board',
+        year10: '2021',
+        score10: '98.0%',
+        photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDuD5T3iVL-K_uNyUPTIQpZyEtEpQx4Pe2E7OROgfIoSyqSUQJ4d441oOQN38oRguJcHbXLC92tgjJeuZ_BSJsRR802o2fvLkqUwJzhWAwu-FUZNi33vZPqPj1C74w6aLU-kP00poquqfPKH8Ot_u19Zb5bNUT76BuxOvoxua3XynfCaJL9T-gfiU9VDmazGU9_s75E1UoVHG_bjPwjbK0miSr0Rs3JqX6OAYS0jRDNDASNOjjuHg'
+      },
+      {
+        id: 's3',
+        name: 'Rohan Menon',
+        regNo: '711523104041',
+        rollNo: '23CS041',
+        mobile: '+91 98942 66310',
+        parentMobile: '+91 94430 19822',
+        address: '104, Kalidas Road, Ramnagar, Coimbatore, Tamil Nadu 641009',
+        stayType: 'Day scholar',
+        usesBus: true,
+        busOrHostel: 'College Bus Route 11 — RS Puram & Ramnagar (Stop: Flower Market)',
+        sem: 'Sem V',
+        cgpa: '8.45',
+        arrears: 0,
+        school12: 'Lisieux Matriculation Hr. Sec. School',
+        board12: 'CBSE',
+        year12: '2023',
+        score12: '91.5%',
+        school10: 'Lisieux Matriculation Hr. Sec. School',
+        board10: 'CBSE',
+        year10: '2021',
+        score10: '93.4%',
+        photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDWN6U354dCx2mUO8Hcx5n_4kpZfh6jzPnLy5iAxO2CeprkjNp7MqOJ_vwNsQLzhAhudthc3PvaeTaGz15Psls0PjhNmZNMVGnkZPfk6jR8qLPdys0OWySqQWe1RE1kEMqvDvkb7xBqpaY5sdz0ImsTPusdINMQm3ZEJO-TivfkgQNZ-haeb98vaRCIoSuiGbsFTX9LwOXz1e78HEfHdPaxVykc-0Bo32ongTeXhtJqZ91BaNSCOw'
+      },
+      {
+        id: 's4',
+        name: 'Meera Natarajan',
+        regNo: '711523104033',
+        rollNo: '23CS033',
+        mobile: '+91 96775 30918',
+        parentMobile: '+91 98422 51190',
+        address: '7, Temple View Enclave, Srirangam, Tiruchirappalli, Tamil Nadu 620006',
+        stayType: 'Hosteller',
+        usesBus: false,
+        busOrHostel: "Yamuna Women's Hostel · Wing A, Room 214 (Campus resident)",
+        sem: 'Sem V',
+        cgpa: '9.12',
+        arrears: 0,
+        school12: 'SRV Matriculation Hr. Sec. School, Samayapuram',
+        board12: 'State Board',
+        year12: '2023',
+        score12: '95.6%',
+        school10: 'Campion Anglo-Indian Hr. Sec. School',
+        board10: 'ICSE',
+        year10: '2021',
+        score10: '94.2%',
+        photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDsFfGjGMNrrPmj1zjutQ4T3bXNPykrQxNZyrQC0zOx-eujzBd8PB04lDgfOWnauD8TYaZC6ZEbNYe8rFwkMYn-o8ogHfPLwXFswp6LxFYV0QdC21SIhQ6CZ2qdwDv7HtWeQkl_Pyvxb_oivZuzf0kNGOOGkt_dFa458qslNO7pw7YrhV2UaygCFPu8JDUX71ZRbIF72zWXb_-X528cx3Ba0r-cKbCwd2RjbRTwP78S6Q1vR8BA'
+      },
+      {
+        id: 's5',
+        name: 'Vikramaditya Rao',
+        regNo: '711523104059',
+        rollNo: '23CS059',
+        mobile: '+91 99441 82004',
+        parentMobile: '+91 94433 60219',
+        address: '29, Fairlands Main Road, Salem, Tamil Nadu 636016',
+        stayType: 'Hosteller',
+        usesBus: false,
+        busOrHostel: "Kaveri Men's Hostel · Block C, Room 112 (Campus resident)",
+        sem: 'Sem V',
+        cgpa: '7.88',
+        arrears: 1,
+        school12: 'Holy Cross Matriculation Hr. Sec. School, Salem',
+        board12: 'State Board',
+        year12: '2023',
+        score12: '88.4%',
+        school10: 'Holy Cross Matriculation Hr. Sec. School, Salem',
+        board10: 'State Board',
+        year10: '2021',
+        score10: '90.6%',
+        photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAnEXJ99tfxeMgM4KPHUqhR6dYw7Ofpzg0lQKtKrtiAa5IZNlTiMJlGqbuB2pDQJKTzJ-q7hE5kHyviQEPceBB_Q_vd4tRVovMWTHBlPQAWjyKLs1fduwTbTWcrAOy-qwl8gzzKWmEw_1TTR7jCo5gVQqqCR062A2nTVfXS6P6Yj4gonDOySElsuvWF3r78qzMLr2M4ZNE949nsNk_VQJXO9QvuUrJPuBJ-jKQRJnGMrBbvCt5igWU'
+      },
+      {
+        id: 's6',
+        name: 'Ananya Deshmukh',
+        regNo: '711523104012',
+        rollNo: '23CS012',
+        mobile: '+91 98430 77419',
+        parentMobile: '+91 98431 77410',
+        address: '62, Avinashi Road, Peelamedu, Coimbatore, Tamil Nadu 641004',
+        stayType: 'Day scholar',
+        usesBus: false,
+        busOrHostel: 'Own transport (Lives 1.8 km from campus — College bus not availed)',
+        sem: 'Sem V',
+        cgpa: '8.67',
+        arrears: 0,
+        school12: 'Bharatiya Vidya Bhavan Public School',
+        board12: 'CBSE',
+        year12: '2023',
+        score12: '93.2%',
+        school10: 'Bharatiya Vidya Bhavan Public School',
+        board10: 'CBSE',
+        year10: '2021',
+        score10: '95.8%',
+        photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAhdDZKphCfNOf0SXBCWtMgN_1jn_5snpeTtffj8hXD7m_CUz5_THndA-TXXxWIlWFb5DHOxAOAf9rHr51FqS9UoEU-h-jDHrwx-77vhv-Q4CAXy3lIWJ7AwpdM1eXjvWu5vX_9sCEIswZjuNgN6ciHHFyiPt7MjysQCTXzrs5u5-I55DG037KSST_kgVinjJqRjbwkZebA3gPjLScsoI1y0ihasMC63coGlUK6cV-KGKuXE9tdSwk'
+      }
+    ];
+
+    let customFieldDefs = [
+      { key: 'bloodGroup', label: 'Blood group' },
+      { key: 'collegeEmail', label: 'College email' }
+    ];
+
+    // Seed initial custom values
+    const seedCustomValues = {
+      s1: { bloodGroup: 'O+', collegeEmail: 'aarav.23cs004@engg.edu' },
+      s2: { bloodGroup: 'B+', collegeEmail: 'kavya.23cs028@engg.edu' },
+      s3: { bloodGroup: 'A+', collegeEmail: 'rohan.23cs041@engg.edu' },
+      s4: { bloodGroup: 'AB+', collegeEmail: 'meera.23cs033@engg.edu' },
+      s5: { bloodGroup: 'O-', collegeEmail: 'vikram.23cs059@engg.edu' },
+      s6: { bloodGroup: 'A-', collegeEmail: 'ananya.23cs012@engg.edu' }
+    };
+    students.forEach(s => { s.customValues = seedCustomValues[s.id] || {}; });
+
+    let selectedId = 's1';
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let editingId = null;
+    let pendingPhotoDataUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrAjVh-aHYf1rEhf44VNGi3jnpwFE9eAieMM7h8Xx1Ot8fQK4F58k8AMDJ4bdQVHYr4yRCRdocZmJHrc0tXMUSAwSZSeBHIJlaI0A6lkkNjo5kcEPy_akRQ99kctNZFb14Chvbra1xifdeLAR0P38simY7bQFqjbGnEpuiJ2bo140wS5Jkk9hVq1pGOmigIUVAgvAvrrg3KTl9g6uvKKbuLze7Xv-ymhQHtUdbeWiel8cAMBtdlTVw';
+
+    function renderFormCustomFields(values = {}) {
+      const container = document.getElementById('form-custom-fields');
+      if (!container) return;
+      container.innerHTML = customFieldDefs.map(def => `
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">${def.label}</span>
+          <input data-custom-key="${def.key}" type="text" value="${values[def.key] || ''}" placeholder="Enter ${def.label.toLowerCase()}"
+            class="custom-field-input w-full px-gutter-lg py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none">
+        </label>
+      `).join('');
+    }
+
+    const tableBody = document.getElementById('student-table-body');
+    const searchInput = document.getElementById('search-input');
+    const statusText = document.getElementById('roster-status-text');
+    const drawer = document.getElementById('student-drawer');
+    const studentForm = document.getElementById('student-form');
+
+    function updateCounts() {
+      document.getElementById('count-all').textContent = students.length;
+      document.getElementById('count-hosteller').textContent = students.filter(s => s.stayType === 'Hosteller').length;
+      document.getElementById('count-dayscholar').textContent = students.filter(s => s.stayType === 'Day scholar').length;
+      document.getElementById('count-bus').textContent = students.filter(s => s.usesBus).length;
+    }
+
+    function getFilteredStudents() {
+      return students.filter(s => {
+        const matchesFilter =
+          activeFilter === 'all' ||
+          (activeFilter === 'bus' ? s.usesBus : s.stayType === activeFilter);
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          s.name.toLowerCase().includes(q) ||
+          s.regNo.toLowerCase().includes(q) ||
+          s.rollNo.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+    }
+
+    function renderBadge(student) {
+      if (student.stayType === 'Hosteller') {
+        return `
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status"
+            class="inline-flex items-center gap-1 px-gutter-md py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">apartment</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Hosteller</span>
+          </span>`;
+      }
+      return `
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status"
+          class="inline-flex items-center gap-1 px-gutter-md py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">${student.usesBus ? 'directions_bus' : 'home'}</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">${student.usesBus ? 'Day scholar · Bus' : 'Day scholar'}</span>
+        </span>`;
+    }
+
+    function renderTable() {
+      const filtered = getFilteredStudents();
+      statusText.textContent = `Showing ${filtered.length} of ${students.length} students`;
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="5" class="px-gutter-lg py-section text-center">
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">No student records match your current search or filter.</p>
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = filtered.map(s => {
+        const isSelected = s.id === selectedId;
+        return `
+          <tr data-id="${s.id}" aria-selected="${isSelected}"
+            class="${isSelected ? 'bg-light-surface-container-low' : 'hover:bg-light-surface-container-low/60'} cursor-pointer transition-colors duration-state-change ease-state-change">
+            <td class="px-gutter-lg py-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <img src="${s.photo}" alt="${s.name}" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0">
+                <div>
+                  <p class="text-body-md text-light-on-surface" data-design-text-token="body-md">${s.name}</p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${s.sem}</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-gutter-lg py-gutter-md">
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${s.regNo}</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${s.rollNo}</p>
+            </td>
+            <td class="px-gutter-lg py-gutter-md">
+              <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">${s.mobile}</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">P: ${s.parentMobile}</p>
+            </td>
+            <td class="px-gutter-lg py-gutter-md">
+              ${renderBadge(s)}
+            </td>
+            <td class="px-gutter-lg py-gutter-md text-right">
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${s.cgpa}</span>
+            </td>
+          </tr>`;
+      }).join('');
+
+      tableBody.querySelectorAll('tr[data-id]').forEach(row => {
+        row.addEventListener('click', () => {
+          selectedId = row.dataset.id;
+          renderTable();
+          renderDossier();
+        });
+      });
+    }
+
+    function renderDossier() {
+      const s = students.find(item => item.id === selectedId) || students[0];
+      if (!s) return;
+      document.getElementById('dossier-photo').src = s.photo;
+      document.getElementById('dossier-photo').alt = s.name;
+      document.getElementById('dossier-name').textContent = s.name;
+      document.getElementById('dossier-ids').textContent = `Reg: ${s.regNo} · Roll: ${s.rollNo}`;
+      document.getElementById('dossier-badge-wrap').innerHTML = renderBadge(s);
+
+      document.getElementById('dossier-mobile').textContent = s.mobile;
+      document.getElementById('dossier-parent-mobile').textContent = s.parentMobile;
+      document.getElementById('dossier-address').textContent = s.address;
+
+      document.getElementById('dossier-stay-type').textContent = s.stayType;
+      document.getElementById('dossier-bus-details').textContent = s.busOrHostel;
+
+      document.getElementById('dossier-sem').textContent = s.sem;
+      document.getElementById('dossier-cgpa').textContent = s.cgpa;
+      document.getElementById('dossier-arrears').textContent = s.arrears;
+      document.getElementById('dossier-school-12').textContent = s.school12;
+      document.getElementById('dossier-board-12').textContent = `${s.board12} · ${s.year12} · English`;
+      document.getElementById('dossier-score-12').textContent = s.score12;
+      document.getElementById('dossier-school-10').textContent = s.school10;
+      document.getElementById('dossier-board-10').textContent = `${s.board10} · ${s.year10} · English`;
+      document.getElementById('dossier-score-10').textContent = s.score10;
+
+      document.getElementById('dossier-quick-school-12').textContent = `${s.school12} · ${s.board12} (${s.year12})`;
+      document.getElementById('dossier-quick-score-12').textContent = s.score12;
+      document.getElementById('dossier-quick-school-10').textContent = `${s.school10} · ${s.board10} (${s.year10})`;
+      document.getElementById('dossier-quick-score-10').textContent = s.score10;
+
+      const customFieldsContainer = document.getElementById('dossier-custom-fields');
+      if (customFieldsContainer) {
+        customFieldsContainer.innerHTML = customFieldDefs.map(def => `
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low">
+            <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">${def.label}</p>
+            <p class="text-body-sm text-light-on-surface mt-0.5 break-all" data-design-text-token="body-sm">${(s.customValues && s.customValues[def.key]) ? s.customValues[def.key] : '—'}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Inline custom field builder
+    const newFieldBox = document.getElementById('new-field-inline');
+    const newFieldInput = document.getElementById('new-field-label-input');
+    document.getElementById('add-custom-field-btn').addEventListener('click', () => {
+      newFieldBox.classList.remove('hidden');
+      newFieldInput.value = '';
+      newFieldInput.focus();
+    });
+    document.getElementById('cancel-new-field-btn').addEventListener('click', () => {
+      newFieldBox.classList.add('hidden');
+    });
+    document.getElementById('save-new-field-btn').addEventListener('click', () => {
+      const label = newFieldInput.value.trim();
+      if (!label) return;
+      const key = 'cf_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now();
+      customFieldDefs.push({ key, label });
+      newFieldBox.classList.add('hidden');
+      renderDossier();
+    });
+
+    // Filter pills
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+          const isActive = pill.dataset.filter === activeFilter;
+          pill.className = isActive
+            ? 'filter-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change'
+            : 'filter-pill inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change';
+        });
+        renderTable();
+      });
+    });
+
+    // Search
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    function switchDossierTab(target) {
+      document.querySelectorAll('.dossier-tab').forEach(t => {
+        const active = t.dataset.tab === target;
+        t.setAttribute('aria-selected', active);
+        t.className = active
+          ? 'dossier-tab pb-gutter-md border-b-2 border-light-primary text-light-primary font-label text-label-md transition-colors duration-state-change ease-state-change'
+          : 'dossier-tab pb-gutter-md border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+      });
+      document.querySelectorAll('.dossier-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== `panel-${target}`);
+        p.classList.toggle('flex', p.id === `panel-${target}`);
+      });
+    }
+
+    // Dossier tabs
+    document.querySelectorAll('.dossier-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchDossierTab(tab.dataset.tab));
+    });
+
+    document.getElementById('jump-to-academics-btn').addEventListener('click', () => {
+      switchDossierTab('academics');
+    });
+
+    // Open Add Drawer
+    document.getElementById('open-add-drawer-btn').addEventListener('click', () => {
+      editingId = null;
+      document.getElementById('drawer-title').textContent = 'Add student record';
+      studentForm.reset();
+      renderFormCustomFields({});
+      pendingPhotoDataUrl = 'https://lh3.googleusercontent.com/aida/ALJJyrAjVh-aHYf1rEhf44VNGi3jnpwFE9eAieMM7h8Xx1Ot8fQK4F58k8AMDJ4bdQVHYr4yRCRdocZmJHrc0tXMUSAwSZSeBHIJlaI0A6lkkNjo5kcEPy_akRQ99kctNZFb14Chvbra1xifdeLAR0P38simY7bQFqjbGnEpuiJ2bo140wS5Jkk9hVq1pGOmigIUVAgvAvrrg3KTl9g6uvKKbuLze7Xv-ymhQHtUdbeWiel8cAMBtdlTVw';
+      document.getElementById('form-photo-preview').src = pendingPhotoDataUrl;
+      drawer.showModal();
+    });
+
+    // Open Edit Drawer
+    document.getElementById('edit-student-btn').addEventListener('click', () => {
+      const s = students.find(item => item.id === selectedId);
+      if (!s) return;
+      editingId = s.id;
+      document.getElementById('drawer-title').textContent = 'Edit student record';
+      document.getElementById('f-name').value = s.name;
+      document.getElementById('f-regno').value = s.regNo;
+      document.getElementById('f-rollno').value = s.rollNo;
+      document.getElementById('f-mobile').value = s.mobile;
+      document.getElementById('f-parent-mobile').value = s.parentMobile;
+      document.getElementById('f-address').value = s.address;
+      document.getElementById('f-stay-type').value = s.stayType;
+      document.getElementById('f-bus').value = s.busOrHostel;
+      document.getElementById('f-sem').value = s.sem;
+      document.getElementById('f-cgpa').value = s.cgpa;
+      document.getElementById('f-arrears').value = s.arrears;
+      document.getElementById('f-school12').value = s.school12;
+      document.getElementById('f-board12').value = s.board12;
+      document.getElementById('f-year12').value = s.year12;
+      document.getElementById('f-score12').value = s.score12;
+      document.getElementById('f-school10').value = s.school10;
+      document.getElementById('f-board10').value = s.board10;
+      document.getElementById('f-year10').value = s.year10;
+      document.getElementById('f-score10').value = s.score10;
+      renderFormCustomFields(s.customValues || {});
+      pendingPhotoDataUrl = s.photo;
+      document.getElementById('form-photo-preview').src = pendingPhotoDataUrl;
+      drawer.showModal();
+    });
+
+    // Close Drawer
+    document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.close());
+    document.getElementById('cancel-drawer-btn').addEventListener('click', () => drawer.close());
+
+    // Photo preview
+    document.getElementById('form-photo-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingPhotoDataUrl = reader.result;
+        document.getElementById('form-photo-preview').src = pendingPhotoDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Save Form
+    studentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const stayType = document.getElementById('f-stay-type').value;
+      const busOrHostel = document.getElementById('f-bus').value.trim();
+      const customValues = {};
+      document.querySelectorAll('.custom-field-input').forEach(inp => {
+        customValues[inp.dataset.customKey] = inp.value.trim();
+      });
+      const record = {
+        id: editingId || `s${Date.now()}`,
+        name: document.getElementById('f-name').value.trim(),
+        regNo: document.getElementById('f-regno').value.trim(),
+        rollNo: document.getElementById('f-rollno').value.trim(),
+        mobile: document.getElementById('f-mobile').value.trim(),
+        parentMobile: document.getElementById('f-parent-mobile').value.trim(),
+        address: document.getElementById('f-address').value.trim(),
+        stayType,
+        usesBus: stayType === 'Day scholar' && busOrHostel.toLowerCase().includes('route'),
+        busOrHostel,
+        sem: document.getElementById('f-sem').value.trim(),
+        cgpa: document.getElementById('f-cgpa').value.trim(),
+        arrears: Number(document.getElementById('f-arrears').value) || 0,
+        school12: document.getElementById('f-school12').value.trim(),
+        board12: document.getElementById('f-board12').value.trim(),
+        year12: document.getElementById('f-year12').value.trim(),
+        score12: document.getElementById('f-score12').value.trim(),
+        school10: document.getElementById('f-school10').value.trim(),
+        board10: document.getElementById('f-board10').value.trim(),
+        year10: document.getElementById('f-year10').value.trim(),
+        score10: document.getElementById('f-score10').value.trim(),
+        customValues,
+        photo: pendingPhotoDataUrl
+      };
+
+      if (editingId) {
+        const idx = students.findIndex(item => item.id === editingId);
+        if (idx !== -1) students[idx] = record;
+      } else {
+        students.unshift(record);
+      }
+      selectedId = record.id;
+      updateCounts();
+      renderTable();
+      renderDossier();
+      drawer.close();
+    });
+
+    updateCounts();
+    renderTable();
+    renderDossier();
+  </script>
+
+
+</body></html>

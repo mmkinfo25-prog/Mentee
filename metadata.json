@@ -1,0 +1,6 @@
+{
+  "name": "Crimson Archive — Student Directory & Portal",
+  "description": "Faculty student directory, dossier inspector, and student self-service profile portal for B.E. Computer Science & Engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

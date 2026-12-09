@@ -1,0 +1,215 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'vmmoha@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidStudent(data) {
+      return data.keys().hasAll([
+          'ownerId', 'studentUid', 'name', 'regNo', 'rollNo',
+          'mobile', 'parentMobile', 'address', 'stayType', 'usesBus',
+          'busOrHostel', 'sem', 'cgpa', 'arrears',
+          'school12', 'board12', 'year12', 'score12',
+          'school10', 'board10', 'year10', 'score10',
+          'photo', 'customValues', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'studentUid', 'name', 'regNo', 'rollNo',
+          'mobile', 'parentMobile', 'address', 'stayType', 'usesBus',
+          'busOrHostel', 'sem', 'cgpa', 'arrears',
+          'school12', 'board12', 'year12', 'score12',
+          'school10', 'board10', 'year10', 'score10',
+          'photo', 'customValues', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.studentUid is string && (data.studentUid == '' || isValidId(data.studentUid))
+        && isNonEmptyString(data.name, 120)
+        && isNonEmptyString(data.regNo, 40)
+        && isNonEmptyString(data.rollNo, 40)
+        && isNonEmptyString(data.mobile, 30)
+        && isNonEmptyString(data.parentMobile, 30)
+        && isNonEmptyString(data.address, 300)
+        && data.stayType is string && data.stayType.size() <= 20 && data.stayType in ['Hosteller', 'Day scholar']
+        && data.usesBus is bool
+        && isNonEmptyString(data.busOrHostel, 200)
+        && isNonEmptyString(data.sem, 30)
+        && isNonEmptyString(data.cgpa, 10)
+        && data.arrears is int && data.arrears >= 0 && data.arrears <= 50
+        && isNonEmptyString(data.school12, 160)
+        && isNonEmptyString(data.board12, 80)
+        && isNonEmptyString(data.year12, 16)
+        && isNonEmptyString(data.score12, 20)
+        && isNonEmptyString(data.school10, 160)
+        && isNonEmptyString(data.board10, 80)
+        && isNonEmptyString(data.year10, 16)
+        && isNonEmptyString(data.score10, 20)
+        && data.photo is string && data.photo.size() <= 25000
+        && data.customValues is map && data.customValues.size() <= 20
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomFieldItem(item) {
+      return item is map
+        && item.keys().hasAll(['key', 'label'])
+        && item.keys().hasOnly(['key', 'label'])
+        && isValidId(item.key)
+        && isNonEmptyString(item.label, 80);
+    }
+
+    function isValidWorkspace(data) {
+      return data.keys().hasAll([
+          'ownerId', 'seeded', 'department', 'section',
+          'advisorName', 'customFieldDefs', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'seeded', 'department', 'section',
+          'advisorName', 'customFieldDefs', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.seeded is bool
+        && isNonEmptyString(data.department, 120)
+        && isNonEmptyString(data.section, 80)
+        && isNonEmptyString(data.advisorName, 100)
+        && data.customFieldDefs is list
+        && data.customFieldDefs.size() <= 20
+        && (data.customFieldDefs.size() == 0 || isValidCustomFieldItem(data.customFieldDefs[0]))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /admins/{adminId} ---
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // --- Collection: /workspaces/{workspaceId} ---
+    match /workspaces/{workspaceId} {
+      allow get: if isSignedIn() && isValidId(workspaceId) && (workspaceId == request.auth.uid || isAdmin());
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && workspaceId == request.auth.uid
+        && isValidWorkspace(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(workspaceId)
+        && isValidWorkspace(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (workspaceId == request.auth.uid || isAdmin())
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'seeded', 'department', 'section', 'advisorName', 'customFieldDefs', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(workspaceId) && (workspaceId == request.auth.uid || isAdmin());
+    }
+
+    // --- Collection: /students/{studentId} ---
+    match /students/{studentId} {
+      allow get: if isSignedIn()
+        && isValidId(studentId)
+        && (
+          existing().ownerId == request.auth.uid ||
+          (existing().studentUid != '' && existing().studentUid == request.auth.uid) ||
+          isAdmin()
+        );
+
+      allow list: if isSignedIn()
+        && (
+          resource.data.ownerId == request.auth.uid ||
+          (resource.data.studentUid != '' && resource.data.studentUid == request.auth.uid) ||
+          isAdmin()
+        );
+
+      allow create: if isVerifiedUser()
+        && isValidId(studentId)
+        && isValidStudent(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(studentId)
+        && isValidStudent(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Faculty Owner or Admin full roster edit
+          (
+            (existing().ownerId == request.auth.uid || isAdmin())
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'studentUid', 'name', 'regNo', 'rollNo',
+              'mobile', 'parentMobile', 'address', 'stayType', 'usesBus',
+              'busOrHostel', 'sem', 'cgpa', 'arrears',
+              'school12', 'board12', 'year12', 'score12',
+              'school10', 'board10', 'year10', 'score10',
+              'photo', 'customValues', 'updatedAt'
+            ])
+          )
+          ||
+          // Tier 2: Linked Student self-service profile update (cannot mutate IDs or ownership)
+          (
+            existing().studentUid != ''
+            && existing().studentUid == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'mobile', 'parentMobile', 'address', 'stayType', 'usesBus',
+              'busOrHostel', 'sem', 'cgpa', 'arrears',
+              'school12', 'board12', 'year12', 'score12',
+              'school10', 'board10', 'year10', 'score10',
+              'photo', 'customValues', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(studentId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+  }
+}

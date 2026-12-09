@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "A student dossier record containing identity, contact, stay/transport, school/college academic details, and custom field values.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the faculty advisor who owns this roster record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentUid": {
+          "type": "string",
+          "description": "Optional UID of the linked student user account.",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the student.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "regNo": {
+          "type": "string",
+          "description": "University registration number.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "rollNo": {
+          "type": "string",
+          "description": "Department roll number.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Student mobile phone number.",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "parentMobile": {
+          "type": "string",
+          "description": "Parent or guardian contact number.",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "description": "Residential address.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "stayType": {
+          "type": "string",
+          "description": "Student accommodation type.",
+          "enum": ["Hosteller", "Day scholar"]
+        },
+        "usesBus": {
+          "type": "boolean",
+          "description": "Whether the student avails the college bus service."
+        },
+        "busOrHostel": {
+          "type": "string",
+          "description": "College bus route or hostel block and room details.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sem": {
+          "type": "string",
+          "description": "Current college semester.",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "cgpa": {
+          "type": "string",
+          "description": "Current cumulative grade point average.",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "arrears": {
+          "type": "integer",
+          "description": "Count of standing arrears."
+        },
+        "school12": {
+          "type": "string",
+          "description": "Class XII (HSC) school name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "board12": {
+          "type": "string",
+          "description": "Class XII education board.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "year12": {
+          "type": "string",
+          "description": "Class XII passing year.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "score12": {
+          "type": "string",
+          "description": "Class XII score or percentage.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "school10": {
+          "type": "string",
+          "description": "Class X (SSLC) school name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "board10": {
+          "type": "string",
+          "description": "Class X education board.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "year10": {
+          "type": "string",
+          "description": "Class X passing year.",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "score10": {
+          "type": "string",
+          "description": "Class X score or percentage.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "photo": {
+          "type": "string",
+          "description": "Student portrait URL or compact thumbnail data URI.",
+          "maxLength": 25000
+        },
+        "customValues": {
+          "type": "object",
+          "description": "Map of professor-defined custom field keys to string values."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "studentUid",
+        "name",
+        "regNo",
+        "rollNo",
+        "mobile",
+        "parentMobile",
+        "address",
+        "stayType",
+        "usesBus",
+        "busOrHostel",
+        "sem",
+        "cgpa",
+        "arrears",
+        "school12",
+        "board12",
+        "year12",
+        "score12",
+        "school10",
+        "board10",
+        "year10",
+        "score10",
+        "photo",
+        "customValues",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Faculty roster configuration, seed sentinel, and custom field definitions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the faculty advisor owning this workspace.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "seeded": {
+          "type": "boolean",
+          "description": "Sentinel flag indicating whether the initial sample roster has been seeded."
+        },
+        "department": {
+          "type": "string",
+          "description": "Department title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "section": {
+          "type": "string",
+          "description": "Year and section label.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "advisorName": {
+          "type": "string",
+          "description": "Faculty advisor display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "customFieldDefs": {
+          "type": "array",
+          "description": "Bounded list (max 20) of custom field definitions { key, label }."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "seeded",
+        "department",
+        "section",
+        "advisorName",
+        "customFieldDefs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Server-managed administrator membership marker.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student directory dossier records scoped by ownerId (faculty) and optional studentUid."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Faculty workspace settings, custom field schema definitions, and one-time seed sentinel keyed by owner UID."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Read-only admin role marker collection."
+    }
+  }
+}
